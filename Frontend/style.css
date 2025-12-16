@@ -1,0 +1,103 @@
+/* Reset default spacing  */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+ /* ===== HEADER =====  */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #1f2933;
+}
+
+/* Logo  */
+.logo img {
+    height: 50px;
+    width: auto;
+}
+/* 
+ Navigation  */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #4ade80;
+}
+
+ /* ===== FOOTER =====  */
+footer {
+    background-color: #111827;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 50px;
+}
+
+footer .tagline {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+footer .footer-links {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+footer .footer-links:hover {
+    color: #4ade80;
+}
+
+footer .copyright {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+
+.service-img {
+    height: 500px;
+    width: 200%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.carousel a {
+    text-decoration: none;
+    color: black;
+}
+
+
+ 
+/* Professionals Page */
+.card-img-top {
+    height: 400px;         /* Set height for all profile pics */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card {
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+.card:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}

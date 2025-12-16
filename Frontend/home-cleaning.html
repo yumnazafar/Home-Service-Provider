@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home Cleaning</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== PAGE LAYOUT FIX (IMPORTANT) ===== */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* ensures footer sticks to bottom */
+}
+
+.page-content {
+    flex: 1; /* grows to take all remaining space */
+}
+
+
+/* ===== HEADER ===== */
+header {
+    background-color: #1f2933;
+    padding: 15px 40px;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h4 {
+    color: #ffffff;
+}
+
+/* ===== NAVIGATION (FIXED TO MATCH HTML) ===== */
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    margin-left: 25px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #4ade80;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #111827;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+html,body{background:#f7f7f7;}
+.cleaning_image{
+    width:100%;height:400px;
+    background:url('cleaning.jpg') center -50px/cover no-repeat;
+}
+
+.booking-card{
+    width:70%;margin:-80px auto 40px;
+    background:#fff;padding:40px;border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,.15)
+}
+
+.dropdown{text-align:center;position:relative;cursor:pointer}
+.dropdown-menu{
+    display:none;position:absolute;left:50%;top:100%;
+    transform:translateX(-50%);
+    list-style:none;background:#fff;width:240px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2)
+}
+.dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:12px;text-decoration:none;color:#000}
+.dropdown-menu a:hover{background:#f2f2f2}
+
+.row{display:flex;gap:15px;margin-bottom:15px}
+.row input,.row select,.row button{
+    flex:1;padding:12px;font-size:16px;border-radius:5px;border:1px solid #ddd
+}
+.row button{background:#4caf50;color:#fff;border:none;cursor:pointer}
+.row button:hover{background:#43a047}
+
+.rating{text-align:center;color:#ffaa00;margin:20px 0}
+
+.service-info{text-align:center;padding:60px 0}
+.service-info h1{font-size:32px;margin-bottom:10px}
+.subtitle{max-width:700px;margin:0 auto 50px;color:#555;font-size:18px}
+
+.info-block{display:flex;align-items:center;justify-content:center;gap:20px;margin:60px 0}
+.info-block.reverse{flex-direction:row-reverse}
+.info-img{width:45%;border-radius:6px}
+.info-card{
+    width:40%;background:#fff;padding:25px;border-radius:8px;
+    box-shadow:0 0 20px rgba(0,0,0,.15);text-align:left
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h4>Patchify</h4>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="professionals.html">Professionals</a>
+            <a href="#">Contact</a>
+        </nav>
+    </div>
+</header>
+<div class="page-content">
+<div class="cleaning_image"></div>
+
+<div class="booking-card">
+<h2 class="dropdown">
+<span id="serviceTitle">Home Cleaning</span> ▾
+<ul class="dropdown-menu">
+<li><a href="#" onclick="selectService('deep')">Deep Cleaning</a></li>
+<li><a href="#" onclick="selectService('carpet')">Carpet & Sofa Cleaning</a></li>
+<li><a href="#" onclick="selectService('kitchen')">Kitchen & Bathroom Cleaning</a></li>
+</ul>
+</h2>
+
+<div class="rating">⭐⭐⭐⭐⭐ <span>666 Reviews</span></div>
+
+<form>
+<div class="row" id="room_fields">
+<select><option>1 bed</option><option>2 beds</option><option>3 beds</option></select>
+<select><option>1 bath</option><option>2 baths</option><option>3 baths</option></select>
+</div>
+
+<div class="row" id="carpet_fields" style="display:none">
+<select>
+<option>1 Room Carpet</option>
+<option>2 Room Carpet</option>
+<option>Sofa Only</option>
+<option>Carpet + Sofa</option>
+</select>
+</div>
+
+<div class="row" id="kitchen" style="display:none">
+<select><option>1 bathroom</option><option>2 bathrooms</option><option>3+ bathrooms</option></select>
+<select><option>1 kitchen</option><option>2 kitchens</option></select>
+</div>
+
+<div class="row">
+<input placeholder="Phone (optional)">
+<input type="email" placeholder="Email" required>
+<button type="button" onclick="calculateHomeCleaning()">Get a Price</button>
+</div>
+</form>
+</div>
+
+<section class="service-info">
+<h1>What can you expect in a home cleaning?</h1>
+<p class="subtitle">We provide deep, professional cleaning tailored to your needs.</p>
+
+<div class="info-block">
+<img src="bedroom.webp" class="info-img">
+<div class="info-card">
+<h2>Deep Cleaning</h2>
+<ul>
+<li>Dust all surfaces</li>
+<li>Clean appliances</li>
+<li>Polish floors</li>
+</ul>
+</div>
+</div>
+
+<div class="info-block reverse">
+<img src="bathroom.png" class="info-img">
+<div class="info-card">
+<h2>Kitchen & Bathroom</h2>
+<ul>
+<li>Disinfect toilets & sinks</li>
+<li>Degrease kitchens</li>
+<li>Clean tiles & floors</li>
+</ul>
+</div>
+</div>
+
+<div class="info-block">
+<img src="kitchen.jpg" class="info-img">
+<div class="info-card">
+<h2>Sofa & Carpet</h2>
+<ul>
+<li>Deep stain removal</li>
+<li>Odor elimination</li>
+<li>Safe cleaning methods</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<script src="script.js"></script>
+<footer>
+    <p>© 2025 Patchify — Your Home, Our Expertise</p>
+</footer>
+</body>
+</html>

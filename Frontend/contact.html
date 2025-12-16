@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | Patchify</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body style="margin:0; padding:0; font-family:'Segoe UI', sans-serif; background:#6ED6D6; color:#333;">
+
+<!-- Hero Section -->
+<section style="background: linear-gradient(to right, #2BBEC1, #1FA6A8); color: white; text-align: center; padding: 70px 20px;">
+    <h1 style="font-size:46px; color:#148C8E;">Contact Us</h1>
+    <p style="margin-top:12px; font-size:20px;">We’d love to hear from you. Get in touch with Patchify.</p>
+</section>
+
+<!-- Contact Section -->
+<section style="display:flex; gap:50px; padding:70px 10%; flex-wrap:wrap;">
+
+    <!-- Contact Info -->
+    <div style="flex:1; min-width:300px; background:white; padding:40px; border-radius:16px; box-shadow:0 8px 25px rgba(0,0,0,0.1);">
+        <h2 style="font-size:30px; margin-bottom:25px; color:#148C8E;">Get In Touch</h2>
+
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:18px; font-size:17px;">
+            <i class="fas fa-map-marker-alt" style="font-size:20px; color:#2BBEC1;"></i>
+            <p>Bahria University, Karachi Campus</p>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:18px; font-size:17px;">
+            <i class="fas fa-envelope" style="font-size:20px; color:#2BBEC1;"></i>
+            <p>support@patchify.com</p>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:18px; font-size:17px;">
+            <i class="fas fa-phone" style="font-size:20px; color:#2BBEC1;"></i>
+            <p>+92 300 1234567</p>
+        </div>
+
+        <!-- Social Media Links -->
+        <div style="margin-top:25px;">
+            <a href="https://www.facebook.com" target="_blank" style="text-decoration:none;">
+                <i class="fab fa-facebook-f" style="font-size:18px; margin-right:12px; background:#2BBEC1; color:white; padding:10px; border-radius:50%; cursor:pointer;"></i>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" style="text-decoration:none;">
+                <i class="fab fa-instagram" style="font-size:18px; margin-right:12px; background:#2BBEC1; color:white; padding:10px; border-radius:50%; cursor:pointer;"></i>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" style="text-decoration:none;">
+                <i class="fab fa-linkedin-in" style="font-size:18px; margin-right:12px; background:#2BBEC1; color:white; padding:10px; border-radius:50%; cursor:pointer;"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div style="flex:2; min-width:300px; background:white; padding:40px; border-radius:16px; box-shadow:0 8px 25px rgba(0,0,0,0.1);">
+        <h2 style="font-size:30px; margin-bottom:25px; color:#148C8E;">Send Message</h2>
+
+        <form id="contactForm">
+            <div style="margin-bottom:15px;">
+                <input type="text" placeholder="Your Name" required style="width:100%; padding:14px; border-radius:8px; border:1px solid #ccc; outline:none; font-size:15px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <input type="email" placeholder="Your Email" required style="width:100%; padding:14px; border-radius:8px; border:1px solid #ccc; outline:none; font-size:15px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <input type="text" placeholder="Subject" required style="width:100%; padding:14px; border-radius:8px; border:1px solid #ccc; outline:none; font-size:15px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <textarea rows="5" placeholder="Your Message" required style="width:100%; padding:14px; border-radius:8px; border:1px solid #ccc; outline:none; font-size:15px;"></textarea>
+            </div>
+            <button type="submit" style="width:100%; padding:14px; background:#2BBEC1; border:none; color:white; font-size:16px; border-radius:8px; cursor:pointer;">Send Message</button>
+        </form>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer style="background:#1FA6A8; color:white; text-align:center; padding:18px; font-size:15px; margin-top:50px;">
+    <p>© 2025 Patchify | Bahria University Karachi</p>
+</footer>
+
+<script>
+    // Redirect to home page after clicking Send Message
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+        e.preventDefault(); // Prevent actual form submission
+        alert("Message sent successfully!"); // Optional feedback
+        window.location.href = "index.html"; // Redirect to home page
+    });
+</script>
+
+</body>
+</html>
